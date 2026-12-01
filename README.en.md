@@ -116,7 +116,7 @@ dotnet run --project src\EpubMerge.Gui\EpubMerge.Gui.csproj
 Run WinUI:
 
 ```powershell
-dotnet run --project src\EpubMerge.Gui.WinUI\EpubMerge.Gui.WinUI.csproj -p:Platform=x64
+dotnet run --project src\EpubMerge.Gui.WinUI\EpubMerge.Gui.WinUI.csproj --launch-profile EpubMerge.Gui.WinUI -p:Platform=x64
 ```
 
 Run the CLI project:

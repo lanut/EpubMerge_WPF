@@ -1,0 +1,7 @@
+{
+  "profiles": {
+    "EpubMerge.Gui.WinUI": {
+      "commandName": "Project"
+    }
+  }
+}

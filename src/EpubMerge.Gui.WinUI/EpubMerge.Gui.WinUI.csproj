@@ -50,8 +50,8 @@
     </Target>
     <ItemGroup>
         <ProjectReference Include="..\EpubMerge.Presentation\EpubMerge.Presentation.csproj" />
-        <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.6.5" />
-        <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.9457" />
+        <PackageReference Include="Microsoft.WindowsAppSDK" />
+        <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
         <Content Include="Assets\AppIcon.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     </ItemGroup>
 </Project>
