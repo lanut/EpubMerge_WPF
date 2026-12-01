@@ -1,7 +1,7 @@
 <Window x:Class="EpubMerge.Gui.WinUI.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:primitives="using:Microsoft.UI.Xaml.Controls.Primitives"
+        xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
         xmlns:models="using:EpubMerge.Gui">
     <Grid x:Name="Root" Padding="24" RowSpacing="16"
           Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
@@ -91,49 +91,37 @@
                             <TextBlock Text="{x:Bind Strings.Get('AddFilesHint'), Mode=OneWay}" TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
-                    <StackPanel Grid.Row="2" Spacing="8">
-                        <Grid ColumnSpacing="6">
-                            <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
-                            <Button Click="AddFiles_Click" IsEnabled="{x:Bind ViewModel.CanEdit, Mode=OneWay}" Style="{ThemeResource AccentButtonStyle}" HorizontalAlignment="Stretch"
-                                    AutomationProperties.Name="{x:Bind Strings.Get('AddFiles'), Mode=OneWay}">
-                                <TextBlock Text="{x:Bind Strings.Get('AddFiles'), Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center" />
-                            </Button>
-                            <Button Grid.Column="1" Click="AddFolder_Click" IsEnabled="{x:Bind ViewModel.CanEdit, Mode=OneWay}" HorizontalAlignment="Stretch"
-                                    AutomationProperties.Name="{x:Bind Strings.Get('AddFolder'), Mode=OneWay}">
-                                <TextBlock Text="{x:Bind Strings.Get('AddFolder'), Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center" />
-                            </Button>
-                            <Button Grid.Column="2" Tag="Remove" Click="ListAction_Click" IsEnabled="{x:Bind ViewModel.CanEditWithSelection, Mode=OneWay}" HorizontalAlignment="Stretch"
-                                    AutomationProperties.Name="{x:Bind Strings.Get('Remove'), Mode=OneWay}">
-                                <TextBlock Text="{x:Bind Strings.Get('Remove'), Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center" />
-                            </Button>
-                        </Grid>
-                        <Grid ColumnSpacing="6">
-                            <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
-                            <Button Tag="Up" Click="ListAction_Click" IsEnabled="{x:Bind ViewModel.CanEditWithSelection, Mode=OneWay}" HorizontalAlignment="Stretch"
-                                    AutomationProperties.Name="{x:Bind Strings.Get('MoveUp'), Mode=OneWay}">
-                                <TextBlock Text="{x:Bind Strings.Get('MoveUp'), Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center" />
-                            </Button>
-                            <Button Grid.Column="1" Tag="Down" Click="ListAction_Click" IsEnabled="{x:Bind ViewModel.CanEditWithSelection, Mode=OneWay}" HorizontalAlignment="Stretch"
-                                    AutomationProperties.Name="{x:Bind Strings.Get('MoveDown'), Mode=OneWay}">
-                                <TextBlock Text="{x:Bind Strings.Get('MoveDown'), Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center" />
-                            </Button>
-                            <Button Grid.Column="2" Command="{x:Bind ViewModel.ClearFilesCommand}" HorizontalAlignment="Stretch"
-                                    AutomationProperties.Name="{x:Bind Strings.Get('Clear'), Mode=OneWay}">
-                                <TextBlock Text="{x:Bind Strings.Get('Clear'), Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center" />
-                            </Button>
-                        </Grid>
-                    </StackPanel>
+                    <toolkit:WrapPanel Grid.Row="2" HorizontalSpacing="6" VerticalSpacing="8">
+                        <Button Click="AddFiles_Click" IsEnabled="{x:Bind ViewModel.CanEdit, Mode=OneWay}" Style="{ThemeResource AccentButtonStyle}"
+                                AutomationProperties.Name="{x:Bind Strings.Get('AddFiles'), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind Strings.Get('AddFiles'), Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center" />
+                        </Button>
+                        <Button Click="AddFolder_Click" IsEnabled="{x:Bind ViewModel.CanEdit, Mode=OneWay}"
+                                AutomationProperties.Name="{x:Bind Strings.Get('AddFolder'), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind Strings.Get('AddFolder'), Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center" />
+                        </Button>
+                        <Button Tag="Remove" Click="ListAction_Click" IsEnabled="{x:Bind ViewModel.CanEditWithSelection, Mode=OneWay}"
+                                AutomationProperties.Name="{x:Bind Strings.Get('Remove'), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind Strings.Get('Remove'), Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center" />
+                        </Button>
+                        <Button Tag="Up" Click="ListAction_Click" IsEnabled="{x:Bind ViewModel.CanEditWithSelection, Mode=OneWay}"
+                                AutomationProperties.Name="{x:Bind Strings.Get('MoveUp'), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind Strings.Get('MoveUp'), Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center" />
+                        </Button>
+                        <Button Tag="Down" Click="ListAction_Click" IsEnabled="{x:Bind ViewModel.CanEditWithSelection, Mode=OneWay}"
+                                AutomationProperties.Name="{x:Bind Strings.Get('MoveDown'), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind Strings.Get('MoveDown'), Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center" />
+                        </Button>
+                        <Button Command="{x:Bind ViewModel.ClearFilesCommand}"
+                                AutomationProperties.Name="{x:Bind Strings.Get('Clear'), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind Strings.Get('Clear'), Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center" />
+                        </Button>
+                    </toolkit:WrapPanel>
                 </Grid>
             </Border>
-            <primitives:Thumb Grid.Column="1" DragDelta="Splitter_DragDelta" AutomationProperties.Name="{x:Bind Strings.Get('MergeSettings'), Mode=OneWay}">
-                <primitives:Thumb.Template>
-                    <ControlTemplate TargetType="primitives:Thumb">
-                        <Grid Background="Transparent">
-                            <Border Width="2" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
-                        </Grid>
-                    </ControlTemplate>
-                </primitives:Thumb.Template>
-            </primitives:Thumb>
+            <toolkit:GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                  ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
+                                  AutomationProperties.Name="{x:Bind Strings.Get('MergeSettings'), Mode=OneWay}" />
             <Border Grid.Column="2" Padding="16" CornerRadius="8" BorderThickness="1"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled">
@@ -159,10 +147,10 @@
                         </Border>
                         <TextBlock x:Name="PreviewStatus" TextWrapping="Wrap" FontSize="12" />
                         <TextBox Header="{x:Bind Strings.Get('CoverPath'), Mode=OneWay}" Text="{x:Bind ViewModel.CoverPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{x:Bind ViewModel.CanEdit, Mode=OneWay}" />
-                        <StackPanel Orientation="Horizontal" Spacing="6">
+                        <toolkit:WrapPanel HorizontalSpacing="6" VerticalSpacing="6">
                             <Button Content="{x:Bind Strings.Get('ChooseCover'), Mode=OneWay}" Click="PickCover_Click" IsEnabled="{x:Bind ViewModel.CanEdit, Mode=OneWay}" />
                             <Button Content="{x:Bind Strings.Get('Clear'), Mode=OneWay}" Command="{x:Bind ViewModel.ClearCoverCommand}" />
-                        </StackPanel>
+                        </toolkit:WrapPanel>
                     </StackPanel>
                 </ScrollViewer>
             </Border>

@@ -1,7 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows.Input;
-using EpubMerge.Core.Pure;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -76,12 +75,6 @@ public sealed partial class MainWindow : Window
     private void Window_Changed(AppWindow sender, AppWindowChangedEventArgs args)
     {
         if (args.DidSizeChange) EnforceMinimumSize();
-    }
-
-    private void Splitter_DragDelta(object sender, Microsoft.UI.Xaml.Controls.Primitives.DragDeltaEventArgs args)
-    {
-        var maximum = Math.Max(280, ContentGrid.ActualWidth - 344);
-        SettingsColumn.Width = new GridLength(Math.Clamp(SettingsColumn.ActualWidth - args.HorizontalChange, 280, maximum));
     }
 
     private void UpdateTitleBar()
