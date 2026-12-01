@@ -7,7 +7,7 @@
   <data name="System" xml:space="preserve"><value>Sistema</value></data>
   <data name="Light" xml:space="preserve"><value>Claro</value></data>
   <data name="Dark" xml:space="preserve"><value>Escuro</value></data>
-  <data name="LanguageLabel" xml:space="preserve"><value>Idioma</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>Idioma (Language)</value></data>
   <data name="Chinese" xml:space="preserve"><value>Chinês</value></data>
   <data name="English" xml:space="preserve"><value>Inglês</value></data>
   <data name="Subtitle" xml:space="preserve"><value>Os livros são unidos na ordem da lista; cada livro será um item principal no sumário combinado.</value></data>

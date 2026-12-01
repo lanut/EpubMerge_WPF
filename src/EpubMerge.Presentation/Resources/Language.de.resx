@@ -7,7 +7,7 @@
   <data name="System" xml:space="preserve"><value>System</value></data>
   <data name="Light" xml:space="preserve"><value>Hell</value></data>
   <data name="Dark" xml:space="preserve"><value>Dunkel</value></data>
-  <data name="LanguageLabel" xml:space="preserve"><value>Sprache</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>Sprache (Language)</value></data>
   <data name="Chinese" xml:space="preserve"><value>Chinesisch</value></data>
   <data name="English" xml:space="preserve"><value>Englisch</value></data>
   <data name="Subtitle" xml:space="preserve"><value>Zusammenführung in Listenreihenfolge; jedes Buch wird ein Haupteintrag im Inhaltsverzeichnis.</value></data>

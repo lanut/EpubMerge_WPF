@@ -7,7 +7,7 @@
   <data name="System" xml:space="preserve"><value>Système</value></data>
   <data name="Light" xml:space="preserve"><value>Clair</value></data>
   <data name="Dark" xml:space="preserve"><value>Sombre</value></data>
-  <data name="LanguageLabel" xml:space="preserve"><value>Langue</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>Langue (Language)</value></data>
   <data name="Chinese" xml:space="preserve"><value>Chinois</value></data>
   <data name="English" xml:space="preserve"><value>Anglais</value></data>
   <data name="Subtitle" xml:space="preserve"><value>Fusion dans l'ordre de la liste ; chaque livre devient une entrée principale de la table des matières.</value></data>

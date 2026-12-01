@@ -1,6 +1,8 @@
+using System.Collections.Specialized;
 using System.IO;
 using EpubMerge.Core.Pure;
 using EpubMerge.Gui;
+using EpubMerge.Gui.WinUI;
 using Xunit;
 
 namespace EpubMerge.Presentation.Tests;
@@ -164,6 +166,41 @@ public sealed class MainViewModelTests
         Assert.Equal(["c.epub", "a.epub", "b.epub"], viewModel.Files.Select(file => file.Name));
         viewModel.MoveSelectedFilesDownCommand.Execute(null);
         Assert.Equal(["c.epub", "a.epub", "b.epub"], viewModel.Files.Select(file => file.Name));
+    }
+
+    [Theory]
+    [InlineData("Up", "a.epub", "c.epub", "b.epub", "e.epub", "d.epub")]
+    [InlineData("Down", "a.epub", "b.epub", "d.epub", "c.epub", "e.epub")]
+    [InlineData("Top", "c.epub", "e.epub", "a.epub", "b.epub", "d.epub")]
+    [InlineData("Bottom", "a.epub", "b.epub", "d.epub", "c.epub", "e.epub")]
+    public void WinUI_adapter_preserves_multi_selection_and_command_order_without_reset(
+        string action, params string[] expected)
+    {
+        using var viewModel = CreateViewModel();
+        viewModel.AddFiles(["a.epub", "b.epub", "c.epub", "d.epub", "e.epub"]);
+        using var adapter = new FileListAdapter(viewModel.Files);
+        var selection = new[] { viewModel.Files[2], viewModel.Files[4] };
+        viewModel.SetSelectedFiles(selection);
+        var changes = new List<NotifyCollectionChangedAction>();
+        ((INotifyCollectionChanged)adapter.Items).CollectionChanged +=
+            (_, args) => changes.Add(args.Action);
+        var command = action switch
+        {
+            "Up" => viewModel.MoveSelectedFilesUpCommand,
+            "Down" => viewModel.MoveSelectedFilesDownCommand,
+            "Top" => viewModel.MoveSelectedFilesToTopCommand,
+            "Bottom" => viewModel.MoveSelectedFilesToBottomCommand,
+            _ => throw new ArgumentOutOfRangeException(nameof(action))
+        };
+
+        command.Execute(null);
+
+        Assert.Equal(expected, adapter.Items.Select(file => file.Name));
+        Assert.Equal(viewModel.Files.ToArray(), adapter.Items.ToArray());
+        Assert.Equal(selection, viewModel.SelectedFiles.ToArray());
+        Assert.NotEmpty(changes);
+        Assert.All(changes, change => Assert.True(
+            change is NotifyCollectionChangedAction.Add or NotifyCollectionChangedAction.Remove));
     }
 
     [Fact]

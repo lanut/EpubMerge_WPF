@@ -6,6 +6,7 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
     <ItemGroup>
+        <Compile Include="..\..\src\EpubMerge.Gui.WinUI\FileListAdapter.cs" Link="WinUI\FileListAdapter.cs" />
         <Content Include="..\..\src\EpubMerge.Presentation\Resources\Language*.resx"
                  Link="Localization\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="..\..\src\EpubMerge.Gui.WinUI\Package.appxmanifest.template"

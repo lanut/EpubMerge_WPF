@@ -7,7 +7,7 @@
   <data name="System" xml:space="preserve"><value>시스템</value></data>
   <data name="Light" xml:space="preserve"><value>밝게</value></data>
   <data name="Dark" xml:space="preserve"><value>어둡게</value></data>
-  <data name="LanguageLabel" xml:space="preserve"><value>언어</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>언어 (Language)</value></data>
   <data name="Chinese" xml:space="preserve"><value>중국어</value></data>
   <data name="English" xml:space="preserve"><value>영어</value></data>
   <data name="Subtitle" xml:space="preserve"><value>목록 순서대로 병합합니다. 각 원본 책은 병합된 목차의 최상위 항목이 됩니다.</value></data>

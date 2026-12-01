@@ -57,7 +57,7 @@
                         <TextBlock Text="{x:Bind ViewModel.FileCountText, Mode=OneWay}" HorizontalAlignment="Right" VerticalAlignment="Center" />
                     </Grid>
                     <Grid Grid.Row="1">
-                        <ListView x:Name="FilesList" ItemsSource="{x:Bind ViewModel.Files}"
+                        <ListView x:Name="FilesList"
                                   IsEnabled="{x:Bind ViewModel.CanEdit, Mode=OneWay}" SelectionMode="Extended"
                                   SelectionChanged="Files_SelectionChanged" DoubleTapped="Files_DoubleTapped"
                                   AllowDrop="True" CanDragItems="True" CanReorderItems="False"
@@ -133,6 +133,7 @@
                         <TextBlock Text="{x:Bind Strings.Get('CoverPreview'), Mode=OneWay}" />
                         <Border Height="200" BorderThickness="1" CornerRadius="6"
                                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                Background="Transparent"
                                 AllowDrop="True" DragOver="Cover_DragOver" Drop="Cover_Drop">
                             <Grid>
                                 <Image x:Name="CoverImage" Stretch="Uniform" Margin="8" />

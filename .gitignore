@@ -6,6 +6,7 @@
 .doc
 /.ref
 *.epub
+!/samples/demo/*
 *.sln.DotSettings
 EpubMerge.sln.DotSettings.user
 bin/

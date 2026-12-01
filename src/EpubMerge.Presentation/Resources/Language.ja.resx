@@ -7,7 +7,7 @@
   <data name="System" xml:space="preserve"><value>システム</value></data>
   <data name="Light" xml:space="preserve"><value>ライト</value></data>
   <data name="Dark" xml:space="preserve"><value>ダーク</value></data>
-  <data name="LanguageLabel" xml:space="preserve"><value>言語</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>言語 (Language)</value></data>
   <data name="Chinese" xml:space="preserve"><value>中国語</value></data>
   <data name="English" xml:space="preserve"><value>英語</value></data>
   <data name="Subtitle" xml:space="preserve"><value>リストの順に結合します。各書籍は結合後の目次の最上位項目になります。</value></data>

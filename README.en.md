@@ -53,6 +53,12 @@ These screenshots show WinUI; WPF retains its original interface.
 
 The output file must use the `.epub` extension and must not overwrite an input file.
 
+### Demo files
+
+The repository includes ten original EPUB 3 samples in [samples/demo](samples/demo/), including [Morning Path](samples/demo/01-morning.epub) and [Evening Lighthouse](samples/demo/02-evening.epub), plus separate [morning](samples/demo/covers/morning.png) and [evening](samples/demo/covers/evening.png) cover images. These files are for demonstration and testing, not real books.
+
+Add the EPUBs, reorder them, and select an image as the cover before merging. You can also extract the embedded covers from the sample EPUBs. Save the output elsewhere to avoid overwriting the samples.
+
 ## CLI mode
 
 GitHub packages contain WPF and a standalone CLI executable that does not create a window, in separate `wpf` and `cli` directories. WinUI is distributed only as a Store MSIX. Run the following commands from the `cli` directory:

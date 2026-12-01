@@ -18,6 +18,7 @@ public sealed partial class MainWindow : Window
     private static readonly string[] ImageExtensions = [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg"];
     private readonly LocalizedStrings _strings = new();
     private readonly LanguagePreference _languagePreference;
+    private readonly FileListAdapter _fileList;
     private readonly Queue<(string Title, string Message)> _messages = new();
     private BookFile[] _draggedFiles = [];
     private TaskbarProgress? _taskbar;
@@ -32,8 +33,11 @@ public sealed partial class MainWindow : Window
     public MainWindow(MainViewModel viewModel, LanguagePreference languagePreference, IReadOnlyList<Exception> startupErrors)
     {
         ViewModel = viewModel;
+        _fileList = new FileListAdapter(viewModel.Files);
         _languagePreference = languagePreference;
         InitializeComponent();
+        FilesList.ItemsSource = _fileList.Items;
+        FilesList.AddHandler(UIElement.PointerPressedEvent, new PointerEventHandler(Files_PointerPressed), true);
         foreach (var language in LanguageManager.Languages)
         {
             var item = new ToggleMenuFlyoutItem { Text = language.DisplayName, Tag = language.CultureName };
@@ -51,6 +55,7 @@ public sealed partial class MainWindow : Window
         Closed += Window_Closed;
         ViewModel.PropertyChanged += ViewModel_Changed;
         ViewModel.Files.CollectionChanged += Files_Changed;
+        _fileList.Updated += DisplayFiles_Updated;
         LanguageManager.CultureChanged += Culture_Changed;
         ApplicationPaths.StorageError += Storage_Error;
         foreach (var exception in startupErrors) Storage_Error(this, exception);
@@ -110,6 +115,8 @@ public sealed partial class MainWindow : Window
         _closing = true;
         ViewModel.PropertyChanged -= ViewModel_Changed;
         ViewModel.Files.CollectionChanged -= Files_Changed;
+        _fileList.Updated -= DisplayFiles_Updated;
+        _fileList.Dispose();
         LanguageManager.CultureChanged -= Culture_Changed;
         ApplicationPaths.StorageError -= Storage_Error;
         ViewModel.Dispose();
@@ -153,6 +160,11 @@ public sealed partial class MainWindow : Window
 
     private void Files_Changed(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs args) =>
         EmptyHint.Visibility = ViewModel.Files.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+    private void DisplayFiles_Updated(object? sender, EventArgs args)
+    {
+        if (!_changingSelection) RestoreSelection();
+    }
 
     private void ViewModel_Changed(object? sender, PropertyChangedEventArgs args)
     {
@@ -288,7 +300,25 @@ public sealed partial class MainWindow : Window
 
     private void Files_SelectionChanged(object sender, SelectionChangedEventArgs args)
     {
-        if (!_changingSelection) ViewModel.SetSelectedFiles(FilesList.SelectedItems.Cast<BookFile>().ToArray());
+        if (!_changingSelection && !_fileList.IsUpdating)
+            ViewModel.SetSelectedFiles(FilesList.SelectedItems.Cast<BookFile>().ToArray());
+    }
+
+    private void Files_PointerPressed(object sender, PointerRoutedEventArgs args)
+    {
+        if (!ViewModel.CanEdit || !args.GetCurrentPoint(FilesList).Properties.IsRightButtonPressed) return;
+        for (var element = args.OriginalSource as DependencyObject;
+             element is not null && element != FilesList;
+             element = VisualTreeHelper.GetParent(element))
+        {
+            if (element is not ListViewItem container) continue;
+            if (FilesList.ItemFromContainer(container) is BookFile file && !FilesList.SelectedItems.Contains(file))
+            {
+                ViewModel.SetSelectedFiles([file]);
+                RestoreSelection();
+            }
+            return;
+        }
     }
 
     private void FilesMenu_Opening(object sender, object args)
@@ -332,9 +362,17 @@ public sealed partial class MainWindow : Window
 
     private void RestoreSelection()
     {
-        var selection = ViewModel.SelectedFiles.ToArray();
-        FilesList.SelectedItems.Clear();
-        foreach (var file in selection) FilesList.SelectedItems.Add(file);
+        var changingSelection = _changingSelection;
+        _changingSelection = true;
+        try
+        {
+            var selection = ViewModel.SelectedFiles.Where(_fileList.Items.Contains).ToHashSet();
+            foreach (var file in FilesList.SelectedItems.Cast<BookFile>().ToArray())
+                if (!selection.Contains(file)) FilesList.SelectedItems.Remove(file);
+            foreach (var file in selection)
+                if (!FilesList.SelectedItems.Contains(file)) FilesList.SelectedItems.Add(file);
+        }
+        finally { _changingSelection = changingSelection; }
     }
 
     private async void Files_DoubleTapped(object sender, DoubleTappedRoutedEventArgs args) => await RunUiAsync(() =>

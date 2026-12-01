@@ -7,7 +7,7 @@
   <data name="System" xml:space="preserve"><value>Системная</value></data>
   <data name="Light" xml:space="preserve"><value>Светлая</value></data>
   <data name="Dark" xml:space="preserve"><value>Тёмная</value></data>
-  <data name="LanguageLabel" xml:space="preserve"><value>Язык</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>Язык (Language)</value></data>
   <data name="Chinese" xml:space="preserve"><value>Китайский</value></data>
   <data name="English" xml:space="preserve"><value>Английский</value></data>
   <data name="Subtitle" xml:space="preserve"><value>Объединение в порядке списка; каждая книга станет разделом верхнего уровня в общем оглавлении.</value></data>

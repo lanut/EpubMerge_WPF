@@ -7,7 +7,7 @@
   <data name="System" xml:space="preserve"><value>系統</value></data>
   <data name="Light" xml:space="preserve"><value>淺色</value></data>
   <data name="Dark" xml:space="preserve"><value>深色</value></data>
-  <data name="LanguageLabel" xml:space="preserve"><value>語言</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>語言 (Language)</value></data>
   <data name="Chinese" xml:space="preserve"><value>中文</value></data>
   <data name="English" xml:space="preserve"><value>English</value></data>
   <data name="Subtitle" xml:space="preserve"><value>依清單順序合併；每本來源書籍會成為合併目錄的第一層項目。</value></data>

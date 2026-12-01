@@ -21,7 +21,7 @@
     <data name="System" xml:space="preserve"><value>系统</value></data>
     <data name="Light" xml:space="preserve"><value>浅色</value></data>
     <data name="Dark" xml:space="preserve"><value>深色</value></data>
-    <data name="LanguageLabel" xml:space="preserve"><value>语言</value></data>
+    <data name="LanguageLabel" xml:space="preserve"><value>语言 (Language)</value></data>
     <data name="Chinese" xml:space="preserve"><value>中文</value></data>
     <data name="English" xml:space="preserve"><value>English</value></data>
     <data name="Subtitle" xml:space="preserve"><value>按列表顺序合并；每本源书会成为合并目录的一级项目。</value></data>

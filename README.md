@@ -51,6 +51,12 @@
 
 输出文件必须使用 `.epub` 扩展名，且不能覆盖输入文件。
 
+### 演示素材
+
+仓库的 [samples/demo](samples/demo/) 提供十本原创 EPUB 3 示例，包括[晨间小径](samples/demo/01-morning.epub)和[夜晚灯塔](samples/demo/02-evening.epub)，以及可单独使用的[晨间封面](samples/demo/covers/morning.png)和[夜晚封面](samples/demo/covers/evening.png)。这些文件仅用于演示和测试，不包含真实书籍内容。
+
+将示例加入列表，调整顺序，然后选择一张图片作为封面并开始合并；也可以从示例 EPUB 中提取内置封面。请将输出保存到其他位置，避免覆盖示例文件。
+
 ## CLI 命令行模式
 
 GitHub 发布包包含 WPF 和不会弹出窗口的独立 CLI，分别位于 `wpf` 和 `cli` 子目录；WinUI 仅通过商店 MSIX 分发。以下命令在 `cli` 目录执行：
